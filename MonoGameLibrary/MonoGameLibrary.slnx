@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="MonoGameLibrary.csproj" />
+  <Project Path="Tests/MonoGameLibrary.Tests.csproj" />
+</Solution>

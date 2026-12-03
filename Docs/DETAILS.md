@@ -240,6 +240,8 @@ with the standard system button.
 - `MonoGameLibrary` — a separate reusable DesktopGL library: scenes, input,
   sprites, atlases, tilemaps, audio, easing, watched assets, materials, and ImGui.
   It has no dependency on DUI, Gum, game assets, or gameplay rules.
+  Its `Tests` directory contains the GPU suite and its own shader fixtures,
+  so the library and tests can be developed in a separate repository.
 - `DUI.Game` — a class library containing gameplay, Gum UI, and game-specific
   graphics (`GameDisplay`, `RetroRenderer`, `C64Palette`, `ScreenShake`).
   It references `MonoGameLibrary`; its assets stay in `DUI.Game/Content`.
@@ -299,9 +301,10 @@ with the standard system button.
 - `DUI.Tests` — regression tests against the actual game/library assemblies,
   without a window or graphics device. Internal game types are visible to this
   test assembly through `InternalsVisibleTo`.
-- `MonoGameLibrary.Tests` — an explicit GPU suite referencing only the reusable
-  library. Exercises shader reload, parameter preservation, failure recovery,
-  material isolation, the inspector, texture bindings, and resource disposal.
+- `MonoGameLibrary/Tests` — the `MonoGameLibrary.Tests` GPU suite referencing
+  only the reusable library and compiling its own shader fixtures. Exercises
+  shader reload, parameter preservation, failure recovery, material isolation,
+  the inspector, texture bindings, and resource disposal.
 - [Class map](ClassMap.html) — application responsibilities and flows.
 
 ## Audio
@@ -441,13 +444,16 @@ and focus-loss pause/resume. Visual checks include unchanged UI colors and posit
 with active effects and after resizing, as well as the blinking, expiry,
 and positioning of the three indicators after the alcohol counter.
 The model suite does not create a graphics device. Run the separate GPU suite
-in Debug after building the desktop content:
+in Debug from the repository root:
 
 ```sh
-dotnet run --project MonoGameLibrary.Tests -- DUI.Desktop/bin/Debug/net10.0/Content
+dotnet run --project MonoGameLibrary/Tests
 ```
 
-It requires a graphics device. On a headless Linux machine with no sound device,
+The test project compiles its own shader fixtures and loads them from its output
+`Content` directory. It requires no game build or content-directory argument.
+See [MonoGameLibrary development and tests](../MonoGameLibrary/README.md) for
+standalone setup. It requires a graphics device. On a headless Linux machine with no sound device,
 `ALSOFT_DRIVERS=null` can be used for automated checks; listening tests still
 require real audio output.
 

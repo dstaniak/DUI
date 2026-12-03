@@ -309,7 +309,7 @@ which disposes the PoliceLightbar texture. GameScene also disposes its watched g
 <tr id="ContentWatcher"><td><a href="../MonoGameLibrary/Content/ContentWatcher.cs">ContentWatcher</a></td><td>Locates the entry project's source, starts dotnet watch for BuildShaderContent, and terminates its child tree on disposal/process exit. No game-specific paths or source dependencies.</td></tr>
 <tr id="ImGuiRenderer"><td><a href="../MonoGameLibrary/ImGui/ImGuiRenderer.cs">ImGuiRenderer</a></td><td>Owns the ImGui context, font texture, GPU buffers, BasicEffect, rasterizer, and text-input subscription. BeforeLayout handles repeated fixed updates and input capture; AfterLayout renders once on the back buffer. Texture IDs are reused and disposed previews are removed. Dispose releases owned resources and unsubscribes input.</td></tr>
 <tr id="DrawVertDeclaration"><td><a href="../MonoGameLibrary/ImGui/DrawVertDeclaration.cs">DrawVertDeclaration</a></td><td>Describes ImGui vertex position, UV, and color for the MonoGame graphics pipeline.</td></tr>
-<tr id="ShaderTestGame"><td><a href="../MonoGameLibrary.Tests/Program.cs">ShaderTestGame</a></td><td>A separate GPU test host referencing MonoGameLibrary only. Checks live shader replacement, numeric/texture preservation, independent instances, invalid-XNB recovery, cache changes, ImGui rendering, repeated binding and disposal.</td></tr>
+<tr id="ShaderTestGame"><td><a href="../MonoGameLibrary/Tests/Program.cs">ShaderTestGame</a></td><td>A GPU test host inside MonoGameLibrary/Tests referencing MonoGameLibrary only. Builds its own shader fixtures and loads them from its output Content directory. Checks live shader replacement, numeric/texture preservation, independent instances, invalid-XNB recovery, cache changes, ImGui rendering, repeated binding and disposal.</td></tr>
 <tr id="AudioController"><td><a href="../MonoGameLibrary/Audio/AudioController.cs">AudioController</a></td><td>Owns a separate looping SoundEffectInstance for music and a list of effect instances with their base volumes. SongPlaybackRate (0.5–2×) changes Pitch=log2(rate) without restarting. SongVolume and SoundEffectVolume control separate channels; MuteAudio/UnmuteAudio preserve both levels. Pausing and resuming preserve position and speed; stopped sounds are not resumed. Update disposes finished effects, and Dispose releases all instances; SoundEffect buffers belong to ContentManager.</td></tr>
 <tr id="Circle"><td><a href="../MonoGameLibrary/Circle.cs">Circle</a></td><td>A circular collision area with a strict intersection test, as in the tutorial.</td></tr>
 <tr id="Core"><td><a href="../MonoGameLibrary/Core.cs">Core</a></td><td>Owns MonoGame services, the active scene, and the Debug ImGui renderer. Updates input, watched materials, the ImGui frame, and then the scene. Draw invokes the virtual DrawScene before rendering the debug overlay. F12 toggles the overlay; DebugWantsMouse/Keyboard expose input capture. Disposes services and the ImGui context on exit.</td></tr>
@@ -497,8 +497,13 @@ built through SoundEffectProcessor requires only an XNB, while SongProcessor als
 a separate audio file.
 Tests reference the actual DUI.Game and MonoGameLibrary assemblies, including internal game types through InternalsVisibleTo.</p>
 <p>The Desktop builds workflow runs the same suite on Windows, Linux, and both macOS architectures; CI results do not verify GPU behavior or launching the downloaded app from Finder.</p>
-<p><a href="../MonoGameLibrary.Tests/Program.cs">MonoGameLibrary.Tests</a> is an explicit Debug GPU suite
-referencing only MonoGameLibrary. Run it with the desktop build's Content directory.
+<p><a href="../MonoGameLibrary/Tests/Program.cs">MonoGameLibrary.Tests</a> is an explicit Debug GPU suite
+inside MonoGameLibrary/Tests, referencing only MonoGameLibrary. Run
+<code>dotnet run --project MonoGameLibrary/Tests</code> from the repository root.
+The test project compiles its own shader fixtures and loads them from its output
+Content directory, so no game build or content-directory argument is required.
+The library and its tests can be developed in a separate repository; see
+<a href="../MonoGameLibrary/README.md">standalone setup</a>.
 It renders the inspector and checks scalar/vector/texture preservation, failed-XNB recovery,
 changed parameter interfaces, independent material ownership, deduplicated texture bindings,
 and disposal. The automatic .fx build watcher and F12/Gum input boundaries also need a running-game check.</p>

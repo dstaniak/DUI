@@ -1,0 +1,11 @@
+# Build results, including the test content pipeline.
+[Bb]in/
+[Oo]bj/
+artifacts/
+*.binlog
+
+# Local editor and desktop files.
+.vs/
+.idea/
+.DS_Store
+imgui.ini

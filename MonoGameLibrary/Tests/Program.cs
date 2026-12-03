@@ -7,18 +7,11 @@ using MonoGameLibrary;
 using MonoGameLibrary.Content;
 using MonoGameLibrary.Graphics;
 
-// Explicit GPU suite: build DUI.Desktop first and pass its compiled Content directory.
-// This project references only the reusable library, not DUI.Game.
+// Explicit GPU suite with its own compiled shader fixtures.
 #if !DEBUG
 throw new InvalidOperationException("Shader reload tests require a Debug build.");
 #else
-if (args.Length != 1)
-{
-    Console.Error.WriteLine("Pass the compiled DUI.Desktop Content directory.");
-    return 2;
-}
-
-using var game = new ShaderTestGame(Path.GetFullPath(args[0]));
+using var game = new ShaderTestGame(Path.Combine(AppContext.BaseDirectory, "Content"));
 game.Run();
 Console.WriteLine("PASS shader reload, invalid XNB recovery, parameter preservation, ImGui and disposal.");
 return 0;
@@ -26,7 +19,7 @@ return 0;
 
 internal sealed class ShaderTestGame : Core
 {
-    private readonly string _temporary = Path.Combine(Path.GetTempPath(), "dui-shaders-" + Guid.NewGuid());
+    private readonly string _temporary = Path.Combine(Path.GetTempPath(), "monogamelibrary-shaders-" + Guid.NewGuid());
     private readonly byte[] _original;
     private readonly byte[] _grayscale;
     private readonly Stopwatch _clock = Stopwatch.StartNew();

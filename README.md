@@ -46,6 +46,8 @@ The game also pauses when you switch away from its window.
 
 `MonoGameLibrary` is a reusable DesktopGL library; `DUI.Game` references it,
 and `DUI.Desktop` builds the executable and content. Mobile targets are not planned.
+The library contains its own GPU tests and shader fixtures; see
+[MonoGameLibrary development and tests](MonoGameLibrary/README.md).
 
 Run `dotnet run --project DUI.Desktop`. In Debug, **F12** toggles shader property
 windows. Enable **Override values** to edit parameters while the game runs.
